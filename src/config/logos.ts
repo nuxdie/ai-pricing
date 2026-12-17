@@ -1,3 +1,7 @@
+import tencentLogo from '@/assets/tencent-hy.svg';
+import baiduLogo from '@/assets/baidu.svg';
+import inclusionaiLogo from '@/assets/inclusionai.jpg';
+import amazonLogo from '@/assets/amazon.svg';
 import anthropicLogo from '@/assets/anthropic.png';
 import cloudflareLogo from '@/assets/cloudflare.png';
 import googleLogo from '@/assets/google.svg';
@@ -21,6 +25,10 @@ import thinkingMachinesLogo from '@/assets/thinking_machines.svg';
 
 // Create a mapping of provider names to their logos
 export const providerLogos: Record<string, string> = {
+    'Amazon': amazonLogo,
+    'InclusionAI': inclusionaiLogo,
+    'Baidu': baiduLogo,
+    'Tencent': tencentLogo,
     'Anthropic': anthropicLogo,
     'Cloudflare': cloudflareLogo,
     'Google AI': googleLogo,
@@ -42,6 +50,10 @@ export const providerLogos: Record<string, string> = {
 
 // Add developer logos mapping (using same logos as providers)
 export const developerLogos: Record<string, string> = {
+    'Amazon': amazonLogo,
+    'InclusionAI': inclusionaiLogo,
+    'Baidu': baiduLogo,
+    'Tencent': tencentLogo,
     'Anthropic': anthropicLogo,
     'OpenAI': openaiLogo,
     'Google AI': googleLogo,
@@ -62,6 +74,10 @@ export const developerLogos: Record<string, string> = {
 
 // Country flag emojis by developer
 export const developerFlags: Record<string, string> = {
+    'Amazon': '🇺🇸',
+    'InclusionAI': '🇨🇳',
+    'Baidu': '🇨🇳',
+    'Tencent': '🇨🇳',
     'Anthropic': '🇺🇸',
     'OpenAI': '🇺🇸',
     'Google AI': '🇺🇸',

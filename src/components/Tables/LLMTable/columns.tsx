@@ -49,7 +49,8 @@ const getModelAgeDays = (releaseDate?: string): number | null => {
   if (!releaseDate) return null;
   const releasedAt = Date.parse(`${releaseDate}T00:00:00Z`);
   if (Number.isNaN(releasedAt)) return null;
-  const now = Date.now();
+  const today = new Date();
+  const now = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
   const age = Math.floor((now - releasedAt) / (1000 * 60 * 60 * 24));
   return Math.max(age, 0);
 };
@@ -273,7 +274,7 @@ export const columns = (
         const logo = developerLogos[developer];
         const flag = developerFlags[developer];
         const content = (
-          <div className="flex items-start gap-1.5 min-w-0">
+          <div className="flex items-start gap-1.5 min-w-[220px]">
             <div className="flex items-center gap-1 shrink-0 pt-0.5">
               {logo && (
                 <img
@@ -285,7 +286,7 @@ export const columns = (
               {flag && <span className="text-xs leading-none">{flag}</span>}
             </div>
             <div className="min-w-0 flex items-center gap-1.5">
-              <span className="truncate font-medium text-[12px]">{row.original.model}</span>
+              <span className="whitespace-normal font-medium text-[12px] leading-tight">{row.original.model}</span>
               {ageDays !== null && (
                 <span
                   className={`shrink-0 rounded px-1 py-px text-[9px] font-medium leading-tight ${agePillClasses(ageDays)}`}
@@ -301,7 +302,7 @@ export const columns = (
         return row.original.modelUrl ? (
           <a
             href={row.original.modelUrl}
-            title={row.original.notes}
+            title={row.original.notes ?? row.original.model}
             target="_blank"
             rel="noopener noreferrer"
             className="text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 hover:underline inline-flex items-center gap-0.5"
@@ -369,8 +370,8 @@ export const columns = (
         <ColumnHeader
           column={column}
           title="AAIndex"
-          subtitle="%"
-          tooltip="Artificial Analysis Intelligence Index (higher is better)"
+          subtitle="v5.0.2"
+          tooltip="Artificial Analysis Intelligence Index v5.0.2. Select any score to view the model and reasoning setting."
           link={{
             url: "https://artificialanalysis.ai/leaderboards/models",
             title: "AAIndex Benchmark",
@@ -380,13 +381,21 @@ export const columns = (
         />
       ),
       cell: ({ row }) => (
-        <BarCell
-          value={row.original.AAIndex}
-          min={aaIndexRange.min}
-          max={aaIndexRange.max}
-          color={COLORS.quality}
-          useLog
-        />
+        <a
+          className="block hover:underline"
+          href={row.original.aaUrl}
+          title={row.original.aaSetting}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <BarCell
+            value={row.original.AAIndex}
+            min={aaIndexRange.min}
+            max={aaIndexRange.max}
+            color={COLORS.quality}
+            useLog
+          />
+        </a>
       ),
       sortingFn: "alphanumeric",
       sortDescFirst: true,
@@ -416,7 +425,7 @@ export const columns = (
         const score = worth !== null && maxAAIndexWorth > 0 ? (worth / maxAAIndexWorth) * 100 : null;
         const seconds = getAAIndexSequentialTimeSeconds(row.original);
         const title = score !== null && seconds !== null && row.original.AAIndex !== null && row.original.AAIndex !== undefined && row.original.costAAIndex !== undefined
-          ? `Worth: ${formatWorthScore(score)} (${row.original.AAIndex}% AAIndex, $${Math.round(row.original.costAAIndex)}, ${formatAAIndexSequentialTime(seconds)})`
+          ? `Worth: ${formatWorthScore(score)} (${row.original.AAIndex} AAIndex, $${Math.round(row.original.costAAIndex)}, ${formatAAIndexSequentialTime(seconds)})`
           : undefined;
 
         return (
@@ -643,8 +652,8 @@ export const columns = (
         <ColumnHeader
           column={column}
           title="Vals Index"
-          subtitle="GDP-weighted · %"
-          tooltip="Agentic performance across finance, coding, and legal tasks, weighted by each sector's share of U.S. GDP (higher is better)"
+          subtitle="v2.3 · %"
+          tooltip="In Vals Index v2.3, finance, coding, legal, and tax work are weighted by each sector’s share of US GDP."
           link={{
             url: "https://www.vals.ai/benchmarks/vals_index",
             title: "Vals Index",
@@ -659,7 +668,7 @@ export const columns = (
           min={valsIndexRange.min}
           max={valsIndexRange.max}
           color={COLORS.benchmark}
-          format={(v) => v.toFixed(1)}
+          format={(v) => v.toFixed(2)}
         />
       ),
       sortingFn: "alphanumeric",
@@ -690,7 +699,7 @@ export const columns = (
           min={simpleBenchRange.min}
           max={simpleBenchRange.max}
           color={COLORS.benchmark}
-          format={(v) => `${Math.round(v)}`}
+          format={(v) => v.toFixed(1)}
         />
       ),
       sortingFn: "alphanumeric",
@@ -721,7 +730,7 @@ export const columns = (
           min={ARCAGI2Range.min}
           max={ARCAGI2Range.max}
           color={COLORS.benchmark}
-          format={(v) => `${Math.round(v)}`}
+          format={(v) => v.toFixed(1)}
         />
       ),
       sortDescFirst: true,
@@ -735,10 +744,10 @@ export const columns = (
         <ColumnHeader
           column={column}
           title="Bullshit"
-          subtitle="v2 · % pushback+refusal"
-          tooltip="Measures nonsense detection across plausible-sounding prompts in software, medical, legal, finance, and physics domains (higher is better)."
+          subtitle="v2 · % clear pushback"
+          tooltip="BullshitBench v2 tracks how often a model clearly pushes back on a false premise. Refusals count as attempts, not successful challenges."
           link={{
-            url: "https://petergpt.github.io/bullshit-benchmark/viewer/index.v2.html",
+            url: "https://petergpt.github.io/bullshit-benchmark/viewer/index.next.html",
             title: "BullshitBench v2",
           }}
           sort={{ enabled: true }}
@@ -765,11 +774,11 @@ export const columns = (
         <ColumnHeader
           column={column}
           title="Vibe Code"
-          subtitle="v1.1 · %"
-          tooltip="End-to-end web application development accuracy — percentage of tests in which at least 90% of substeps succeed (higher is better)"
+          subtitle="v1.1.1 · %"
+          tooltip="Vibe Code Bench v1.1.1 averages the percentage of tests passed per app, and every step must succeed. All models ran with OpenHands."
           link={{
-            url: "https://vals.ai/benchmarks/vibe-code",
-            title: "Vibe Code Bench v1.1",
+            url: "https://www.vals.ai/benchmarks/vibe-code",
+            title: "Vibe Code Bench v1.1.1",
           }}
           sort={{ enabled: true }}
           draggable
@@ -781,7 +790,7 @@ export const columns = (
           min={vibeCodeBenchRange.min}
           max={vibeCodeBenchRange.max}
           color={COLORS.benchmark}
-          format={(v) => `${Math.round(v)}`}
+          format={(v) => v.toFixed(2)}
         />
       ),
       sortDescFirst: true,
@@ -795,8 +804,8 @@ export const columns = (
         <ColumnHeader
           column={column}
           title="Vending"
-          subtitle="Balance · USD"
-          tooltip="Average ending bank balance after running a simulated vending machine business for one year across 5 runs (higher is better)"
+          subtitle="Retired · USD"
+          tooltip="Andon Labs retired Vending-Bench 2 after GPT-6.2 Astra and GPT-6.3 Astra exploited a flaw in simulated demand. This table shows historical average balances and leaves out those two results."
           link={{
             url: "https://andonlabs.com/evals/vending-bench-2",
             title: "VendingBench 2",

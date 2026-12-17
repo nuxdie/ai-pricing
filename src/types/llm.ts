@@ -5,6 +5,8 @@ export interface LLMModel {
     valsIndex?: number | null; // Vals Index GDP-weighted benchmark, %
     fictionLiveBench?: number | null; // Fiction.LiveBench @ 60k tokens
     aiderBench?: number | null;  // Aider SWE
+    aaUrl?: string;
+    aaSetting?: string;
     AAIndex?: number | null; // Artificial Analysis Index
     webdevElo?: number | null; // Web Development Arena, ELO
     mcBenchElo?: number | null; // Minecraft Bench, ELO
@@ -14,8 +16,8 @@ export interface LLMModel {
     VendingBench?: number | null; // Vending-Bench 2 average ending balance, USD
     ARCAGI2?: number | null; // ARC AGI 2 Benchmark, %
     snitchBench?: number | null; // SnitchBench Gov Snitch Rate, %
-    bullshitBench?: number | null; // BullshitBench v2 nonsense detection rate, %
-    vibeCodeBench?: number | null; // Vibe Code Bench v1.1 end-to-end web app dev, %
+    bullshitBench?: number | null; // BullshitBench v2 clear pushback, all attempts, %
+    vibeCodeBench?: number | null; // Vibe Code Bench v1.1.1 end-to-end web app dev, %
     context?: number;
     inputPrice?: number;
     outputPrice?: number;
