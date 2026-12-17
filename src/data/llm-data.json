@@ -1010,8 +1010,7 @@
     "inputPriceCacheHit": 0.07,
     "outputPrice": 2.1,
     "valsIndex": 54.58,
-    "vibeCodeBench": 63.74,
-    "bullshitBench": 68.0
+    "vibeCodeBench": 63.74
   },
   {
     "model": "Qwen4 35B A3B",
@@ -1052,7 +1051,8 @@
     "outputSpeedSource": "https://artificialanalysis.ai/models/mistral-large-4-preview",
     "inputPriceCacheHit": 0.07,
     "aaUrl": "https://artificialanalysis.ai/models/mistral-large-4-preview",
-    "aaSetting": "Mistral Large 4 Preview"
+    "aaSetting": "Mistral Large 4 Preview",
+    "bullshitBench": 68.0
   },
   {
     "model": "Tencent Hy4 Flash",
@@ -1159,7 +1159,8 @@
     "inputPriceCacheHit": 0.04,
     "aaUrl": "https://artificialanalysis.ai/models/nemotron-3-5-super-vl",
     "aaSetting": "Nemotron 3.5 Super VL",
-    "valsIndex": 29.68
+    "valsIndex": 29.68,
+    "vibeCodeBench": 2.98
   },
   {
     "model": "Muse Glimmer",
