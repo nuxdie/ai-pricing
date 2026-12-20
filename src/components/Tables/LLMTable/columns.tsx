@@ -182,7 +182,56 @@ export const columns = (
   const tokenUseAAIndexRange = getColumnMinMax(data, "tokenUseAAIndex");
   const aaIndexSequentialTimeRange = getAAIndexSequentialTimeRange(data);
   const outputSpeedRange = getColumnMinMax(data, "outputSpeed");
-  const aaIndexRange = getColumnMinMax(data, "AAIndex");
+  const indexColumn = (
+    key: "AAIndex51" | "AAIndex",
+    version: string,
+    tooltip: string,
+  ): ColumnDef<LLMModel> => {
+    const range = getColumnMinMax(data, key);
+    return {
+      accessorKey: key,
+      meta: { groupStart: key === "AAIndex51" },
+      header: ({ column }) => (
+        <ColumnHeader
+          column={column}
+          title="AAIndex"
+          subtitle={version}
+          tooltip={tooltip}
+          link={{
+            url: "https://artificialanalysis.ai/leaderboards/models",
+            title: "AAIndex Benchmark",
+          }}
+          filter={{ type: "range", enabled: true, showMax: false }}
+          sort={{ enabled: true }}
+        />
+      ),
+      cell: ({ row }) => row.original[key] == null ? (
+        <BarCell value={null} min={range.min} max={range.max} color={COLORS.quality} />
+      ) : (
+        <a
+          className="block hover:underline"
+          href={row.original.aaUrl}
+          title={row.original.aaSetting}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <BarCell
+            value={row.original[key]}
+            min={range.min}
+            max={range.max}
+            color={COLORS.quality}
+            useLog
+          />
+        </a>
+      ),
+      sortingFn: "alphanumeric",
+      sortDescFirst: true,
+      sortUndefined: "last",
+      filterFn: createPriceRangeFilter,
+      maxSize: 100,
+    };
+  };
+
   const bullshitBenchRange = getColumnMinMax(data, "bullshitBench");
   const vibeCodeBenchRange = getColumnMinMax(data, "vibeCodeBench");
   const vendingBenchValues = data
@@ -363,46 +412,10 @@ export const columns = (
     },
 
     // ─── Quality: AAIndex ───
-    {
-      accessorKey: "AAIndex",
-      meta: { groupStart: true },
-      header: ({ column }) => (
-        <ColumnHeader
-          column={column}
-          title="AAIndex"
-          subtitle="v5.0.2"
-          tooltip="Artificial Analysis Intelligence Index v5.0.2. Select any score to view the model and reasoning setting."
-          link={{
-            url: "https://artificialanalysis.ai/leaderboards/models",
-            title: "AAIndex Benchmark",
-          }}
-          filter={{ type: "range", enabled: true, showMax: false }}
-          sort={{ enabled: true }}
-        />
-      ),
-      cell: ({ row }) => (
-        <a
-          className="block hover:underline"
-          href={row.original.aaUrl}
-          title={row.original.aaSetting}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <BarCell
-            value={row.original.AAIndex}
-            min={aaIndexRange.min}
-            max={aaIndexRange.max}
-            color={COLORS.quality}
-            useLog
-          />
-        </a>
-      ),
-      sortingFn: "alphanumeric",
-      sortDescFirst: true,
-      sortUndefined: "last",
-      filterFn: createPriceRangeFilter,
-      maxSize: 100,
-    },
+    indexColumn("AAIndex51", "v5.1",
+      "Compare scores within this column. Artificial Analysis changed the tasks between versions."),
+    indexColumn("AAIndex", "v5.0.2",
+      "Worth, wage and time use v5.0.2. A dash means no comparable result."),
 
     // ─── Quality: Worth ───
     {

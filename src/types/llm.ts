@@ -7,7 +7,8 @@ export interface LLMModel {
     aiderBench?: number | null;  // Aider SWE
     aaUrl?: string;
     aaSetting?: string;
-    AAIndex?: number | null; // Artificial Analysis Index
+    AAIndex51?: number | null;
+    AAIndex?: number | null; // v5.0.2, paired with the original cost and token totals
     webdevElo?: number | null; // Web Development Arena, ELO
     mcBenchElo?: number | null; // Minecraft Bench, ELO
     SWEBench?: number | null; // Software Engineering Bench Verified 500, %

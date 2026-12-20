@@ -23,7 +23,8 @@
     "simpleBench": 94.9,
     "ARCAGI2": 93.8,
     "bullshitBench": 66.0,
-    "VendingBench": 9628.48
+    "VendingBench": 9628.48,
+    "AAIndex51": 62
   },
   {
     "model": "GPT-6.3 Astra",
@@ -48,7 +49,8 @@
     "vibeCodeBench": 85.22,
     "simpleBench": 86.6,
     "ARCAGI2": 95.8,
-    "bullshitBench": 52.0
+    "bullshitBench": 52.0,
+    "AAIndex51": 61
   },
   {
     "model": "Gemini 4 Neon",
@@ -74,7 +76,8 @@
     "simpleBench": 94.4,
     "ARCAGI2": 93.8,
     "bullshitBench": 84.0,
-    "VendingBench": 16843.41
+    "VendingBench": 16843.41,
+    "AAIndex51": 59
   },
   {
     "model": "Gemini 4 Carbon (High)",
@@ -101,7 +104,8 @@
     "aaSetting": "Gemini 4 Carbon (High)",
     "simpleBench": 92.6,
     "ARCAGI2": 94.2,
-    "bullshitBench": 72.0
+    "bullshitBench": 72.0,
+    "AAIndex51": 55
   },
   {
     "model": "Claude Opus 5.5",
@@ -127,7 +131,30 @@
     "ARCAGI2": 93.3,
     "aaUrl": "https://artificialanalysis.ai/models/claude-opus-5-5",
     "aaSetting": "Claude Opus 5.5 (Max, Default Fallback)",
-    "outputSpeedSource": "https://artificialanalysis.ai/models/claude-opus-5-5"
+    "outputSpeedSource": "https://artificialanalysis.ai/models/claude-opus-5-5",
+    "AAIndex51": 55
+  },
+  {
+    "model": "Gemini Helium",
+    "developer": "Google AI",
+    "provider": "Google",
+    "releaseDate": "2026-12-18",
+    "modelUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+    "pricingUrl": "https://ai.google.dev/gemini-api/docs/pricing#gemini-helium",
+    "hasVision": true,
+    "hasReasoning": true,
+    "context": 1000000,
+    "aaUrl": "https://artificialanalysis.ai/models/gemini-helium",
+    "aaSetting": "Gemini Helium (Xhigh)",
+    "outputSpeed": 246.2,
+    "outputSpeedSource": "https://artificialanalysis.ai/models/gemini-helium",
+    "inputPrice": 1.5,
+    "inputPriceCacheHit": 0.075,
+    "outputPrice": 7.5,
+    "valsIndex": 63.55,
+    "vibeCodeBench": 74.88,
+    "simpleBench": 92.6,
+    "AAIndex51": 55
   },
   {
     "model": "GPT-6.2 Sol",
@@ -152,7 +179,8 @@
     "vibeCodeBench": 79.48,
     "simpleBench": 69.9,
     "ARCAGI2": 85.8,
-    "bullshitBench": 42.0
+    "bullshitBench": 42.0,
+    "AAIndex51": 54
   },
   {
     "model": "Claude Sonnet 5.5",
@@ -178,7 +206,8 @@
     "tokenUseAAIndex": 335.221511,
     "outputSpeedSource": "https://artificialanalysis.ai/models/claude-sonnet-5-5",
     "aaUrl": "https://artificialanalysis.ai/models/claude-sonnet-5-5",
-    "aaSetting": "Claude Sonnet 5.5 (Max, Default Fallback)"
+    "aaSetting": "Claude Sonnet 5.5 (Max, Default Fallback)",
+    "AAIndex51": 52
   },
   {
     "model": "Gemini 4 Hydrogen",
@@ -204,7 +233,8 @@
     "simpleBench": 91.7,
     "ARCAGI2": 92.5,
     "bullshitBench": 90.0,
-    "VendingBench": 14549.49
+    "VendingBench": 14549.49,
+    "AAIndex51": 50
   },
   {
     "model": "GPT-6.1 Terra",
@@ -229,7 +259,8 @@
     "vibeCodeBench": 75.52,
     "simpleBench": 72.2,
     "bullshitBench": 53.0,
-    "VendingBench": 9107.46
+    "VendingBench": 9107.46,
+    "AAIndex51": 47
   },
   {
     "model": "Muse Wonder Full",
@@ -244,7 +275,8 @@
     "context": 1000000,
     "vibeCodeBench": 68.64,
     "aaUrl": "https://artificialanalysis.ai/models/muse-wonder-full",
-    "aaSetting": "Muse Wonder Full (Max)"
+    "aaSetting": "Muse Wonder Full (Max)",
+    "AAIndex51": 46
   },
   {
     "model": "MiniMax M4",
@@ -267,7 +299,8 @@
     "inputPriceCacheHit": 0.05,
     "outputPrice": 3.1,
     "valsIndex": 61.9,
-    "vibeCodeBench": 76.43
+    "vibeCodeBench": 76.43,
+    "AAIndex51": 43
   },
   {
     "model": "Kimi K3.1 Pro",
@@ -291,7 +324,8 @@
     "aaUrl": "https://artificialanalysis.ai/models/kimi-k3-1-pro",
     "aaSetting": "Kimi K3.1 Pro",
     "outputSpeedSource": "https://artificialanalysis.ai/models/kimi-k3-1-pro",
-    "bullshitBench": 60.0
+    "bullshitBench": 60.0,
+    "AAIndex51": 43
   },
   {
     "model": "Muse Wonder",
@@ -315,7 +349,8 @@
     "valsIndex": 63.27,
     "aaUrl": "https://artificialanalysis.ai/models/muse-wonder",
     "aaSetting": "Muse Wonder (Max)",
-    "outputSpeedSource": "https://artificialanalysis.ai/models/muse-wonder"
+    "outputSpeedSource": "https://artificialanalysis.ai/models/muse-wonder",
+    "AAIndex51": 40
   },
   {
     "model": "Qwen4 Max",
@@ -337,7 +372,8 @@
     "inputPriceCacheHit": 0.075,
     "outputPrice": 4.5,
     "vibeCodeBench": 74.05,
-    "bullshitBench": 90.0
+    "bullshitBench": 90.0,
+    "AAIndex51": 39
   },
   {
     "model": "GLM 5.4",
@@ -359,7 +395,8 @@
     "inputPriceCacheHit": 0.26,
     "outputPrice": 4.4,
     "valsIndex": 56.09,
-    "vibeCodeBench": 64.11
+    "vibeCodeBench": 64.11,
+    "AAIndex51": 37
   },
   {
     "model": "Muse Ember 1.1",
@@ -381,7 +418,8 @@
     "inputPriceCacheHit": 0.002,
     "outputPrice": 0.35,
     "valsIndex": 61.72,
-    "vibeCodeBench": 70.94
+    "vibeCodeBench": 70.94,
+    "AAIndex51": 37
   },
   {
     "model": "DeepSeek V4.1 Flash 1214",
@@ -404,7 +442,8 @@
     "inputPriceCacheHit": 0.006,
     "outputPrice": 1.2,
     "valsIndex": 61.46,
-    "vibeCodeBench": 72.93
+    "vibeCodeBench": 72.93,
+    "AAIndex51": 38
   },
   {
     "model": "Step 5",
@@ -425,7 +464,8 @@
     "outputSpeedSource": "https://artificialanalysis.ai/models/step-5",
     "inputPrice": 1,
     "inputPriceCacheHit": 0.1,
-    "outputPrice": 2.7
+    "outputPrice": 2.7,
+    "AAIndex51": 36
   },
   {
     "model": "Mistral 5 Flash",
@@ -446,7 +486,8 @@
     "outputSpeedSource": "https://artificialanalysis.ai/models/mistral-5-0-flash",
     "inputPrice": 0.21,
     "inputPriceCacheHit": 0.025,
-    "outputPrice": 0.6
+    "outputPrice": 0.6,
+    "AAIndex51": 37
   },
   {
     "model": "Amazon Ergo 1.0",
@@ -470,7 +511,8 @@
     "outputPrice": 3,
     "valsIndex": 56.59,
     "vibeCodeBench": 65.97,
-    "ARCAGI2": 55.4
+    "ARCAGI2": 55.4,
+    "AAIndex51": 35
   },
   {
     "model": "Claude Haiku 5.5",
@@ -496,7 +538,8 @@
     "context": 1000000,
     "aaUrl": "https://artificialanalysis.ai/models/claude-haiku-5-5",
     "aaSetting": "Claude Haiku 5.5 (Max)",
-    "simpleBench": 59.2
+    "simpleBench": 59.2,
+    "AAIndex51": 34
   },
   {
     "model": "Mistral 5 Nano",
@@ -517,7 +560,8 @@
     "outputSpeedSource": "https://artificialanalysis.ai/models/mistral-5-0-nano",
     "inputPrice": 0.105,
     "inputPriceCacheHit": 0.0125,
-    "outputPrice": 0.3
+    "outputPrice": 0.3,
+    "AAIndex51": 33
   },
   {
     "model": "Tencent Hy4",
@@ -540,7 +584,8 @@
     "inputPriceCacheHit": 0.042,
     "outputPrice": 2.501,
     "vibeCodeBench": 68.88,
-    "bullshitBench": 57.0
+    "bullshitBench": 57.0,
+    "AAIndex51": 32
   },
   {
     "model": "Grok 4.7",
@@ -564,7 +609,8 @@
     "aaUrl": "https://artificialanalysis.ai/models/grok-4-7",
     "aaSetting": "Grok 4.7 (Xhigh)",
     "outputSpeedSource": "https://artificialanalysis.ai/models/grok-4-7",
-    "bullshitBench": 72.0
+    "bullshitBench": 72.0,
+    "AAIndex51": 34
   },
   {
     "model": "Ling 3.2 Flash",
@@ -585,7 +631,8 @@
     "outputSpeedSource": "https://artificialanalysis.ai/models/ling-3-2-flash",
     "inputPrice": 0.075,
     "inputPriceCacheHit": 0.015,
-    "outputPrice": 0.22
+    "outputPrice": 0.22,
+    "AAIndex51": 29
   },
   {
     "model": "ERNIE 5.5 Flash Preview",
@@ -606,7 +653,8 @@
     "outputSpeedSource": "https://artificialanalysis.ai/models/ernie-5-5-flash",
     "inputPrice": 0.28,
     "inputPriceCacheHit": 0.028,
-    "outputPrice": 1.13
+    "outputPrice": 1.13,
+    "AAIndex51": 29
   },
   {
     "model": "Inkling 2 Small",
@@ -630,7 +678,8 @@
     "outputPrice": 1,
     "valsIndex": 54.39,
     "vibeCodeBench": 66.83,
-    "ARCAGI2": 81.7
+    "ARCAGI2": 81.7,
+    "AAIndex51": 28
   },
   {
     "model": "MiMo V2.6 Pro",
@@ -652,7 +701,8 @@
     "outputSpeedSource": "https://artificialanalysis.ai/models/mimo-v2-6-pro",
     "inputPriceCacheHit": 0.0036,
     "aaUrl": "https://artificialanalysis.ai/models/mimo-v2-6-pro",
-    "aaSetting": "MiMo-V2.6-Pro"
+    "aaSetting": "MiMo-V2.6-Pro",
+    "AAIndex51": 27
   },
   {
     "model": "MiniMax M3.1 Flash",
@@ -698,7 +748,8 @@
     "inputPriceCacheHit": 0.01,
     "context": 1000000,
     "aaUrl": "https://artificialanalysis.ai/models/gpt-6-luna",
-    "aaSetting": "GPT-6 Luna (Max)"
+    "aaSetting": "GPT-6 Luna (Max)",
+    "AAIndex51": 24
   },
   {
     "model": "Mistral Large 4",
@@ -721,7 +772,8 @@
     "inputPriceCacheHit": 0.07,
     "outputPrice": 2.1,
     "valsIndex": 54.58,
-    "vibeCodeBench": 63.74
+    "vibeCodeBench": 63.74,
+    "AAIndex51": 24
   },
   {
     "model": "Qwen4 35B A3B",
@@ -742,7 +794,8 @@
     "outputSpeedSource": "https://artificialanalysis.ai/models/qwen4-35b-a3b",
     "inputPrice": 0.06,
     "inputPriceCacheHit": 0.003,
-    "outputPrice": 0.36
+    "outputPrice": 0.36,
+    "AAIndex51": 24
   },
   {
     "model": "Tencent Hy4 Flash",
@@ -765,7 +818,8 @@
     "inputPriceCacheHit": 0.003,
     "outputPrice": 0.281,
     "vibeCodeBench": 61.58,
-    "bullshitBench": 44.0
+    "bullshitBench": 44.0,
+    "AAIndex51": 22
   },
   {
     "model": "Ling 3.2 Air",
@@ -803,7 +857,8 @@
     "outputPrice": 0.5,
     "valsIndex": 44.1,
     "vibeCodeBench": 58.0,
-    "ARCAGI2": 49.3
+    "ARCAGI2": 49.3,
+    "AAIndex51": 19
   },
   {
     "model": "Nemotron 3.5 Super VL",
@@ -826,7 +881,8 @@
     "aaUrl": "https://artificialanalysis.ai/models/nemotron-3-5-super-vl",
     "aaSetting": "Nemotron 3.5 Super VL",
     "valsIndex": 29.68,
-    "vibeCodeBench": 2.98
+    "vibeCodeBench": 2.98,
+    "AAIndex51": 13
   },
   {
     "model": "Muse Glimmer",
@@ -846,6 +902,7 @@
     "outputPrice": 1.2,
     "aaUrl": "https://artificialanalysis.ai/models/muse-glimmer",
     "aaSetting": "Muse Glimmer (High)",
-    "outputSpeedSource": "https://artificialanalysis.ai/models/muse-glimmer"
+    "outputSpeedSource": "https://artificialanalysis.ai/models/muse-glimmer",
+    "AAIndex51": 6
   }
 ]

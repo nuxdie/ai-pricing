@@ -63,7 +63,7 @@ export default function App() {
               </svg>
             )}
           </button>
-          <span>Updated December 18, 2026</span>
+          <span>Updated December 21, 2026</span>
           <a
             href="https://github.com/nuxdie/ai-pricing"
             target="_blank"
