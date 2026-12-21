@@ -182,56 +182,7 @@ export const columns = (
   const tokenUseAAIndexRange = getColumnMinMax(data, "tokenUseAAIndex");
   const aaIndexSequentialTimeRange = getAAIndexSequentialTimeRange(data);
   const outputSpeedRange = getColumnMinMax(data, "outputSpeed");
-  const indexColumn = (
-    key: "AAIndex51" | "AAIndex",
-    version: string,
-    tooltip: string,
-  ): ColumnDef<LLMModel> => {
-    const range = getColumnMinMax(data, key);
-    return {
-      accessorKey: key,
-      meta: { groupStart: key === "AAIndex51" },
-      header: ({ column }) => (
-        <ColumnHeader
-          column={column}
-          title="AAIndex"
-          subtitle={version}
-          tooltip={tooltip}
-          link={{
-            url: "https://artificialanalysis.ai/leaderboards/models",
-            title: "AAIndex Benchmark",
-          }}
-          filter={{ type: "range", enabled: true, showMax: false }}
-          sort={{ enabled: true }}
-        />
-      ),
-      cell: ({ row }) => row.original[key] == null ? (
-        <BarCell value={null} min={range.min} max={range.max} color={COLORS.quality} />
-      ) : (
-        <a
-          className="block hover:underline"
-          href={row.original.aaUrl}
-          title={row.original.aaSetting}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <BarCell
-            value={row.original[key]}
-            min={range.min}
-            max={range.max}
-            color={COLORS.quality}
-            useLog
-          />
-        </a>
-      ),
-      sortingFn: "alphanumeric",
-      sortDescFirst: true,
-      sortUndefined: "last",
-      filterFn: createPriceRangeFilter,
-      maxSize: 100,
-    };
-  };
-
+  const aaIndex51Range = getColumnMinMax(data, "AAIndex51");
   const bullshitBenchRange = getColumnMinMax(data, "bullshitBench");
   const vibeCodeBenchRange = getColumnMinMax(data, "vibeCodeBench");
   const vendingBenchValues = data
@@ -412,10 +363,48 @@ export const columns = (
     },
 
     // ─── Quality: AAIndex ───
-    indexColumn("AAIndex51", "v5.1",
-      "Compare scores within this column. Artificial Analysis changed the tasks between versions."),
-    indexColumn("AAIndex", "v5.0.2",
-      "Worth, wage and time use v5.0.2. A dash means no comparable result."),
+    {
+      accessorKey: "AAIndex51",
+      meta: { groupStart: true },
+      header: ({ column }) => (
+        <ColumnHeader
+          column={column}
+          title="AAIndex"
+          subtitle="v5.1"
+          tooltip="Compare scores within this column. Artificial Analysis changed the tasks between versions."
+          link={{
+            url: "https://artificialanalysis.ai/leaderboards/models",
+            title: "AAIndex Benchmark",
+          }}
+          filter={{ type: "range", enabled: true, showMax: false }}
+          sort={{ enabled: true }}
+        />
+      ),
+      cell: ({ row }) => row.original.AAIndex51 == null ? (
+        <BarCell value={null} min={aaIndex51Range.min} max={aaIndex51Range.max} color={COLORS.quality} />
+      ) : (
+        <a
+          className="block hover:underline"
+          href={row.original.aaUrl}
+          title={row.original.aaSetting}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <BarCell
+            value={row.original.AAIndex51}
+            min={aaIndex51Range.min}
+            max={aaIndex51Range.max}
+            color={COLORS.quality}
+            useLog
+          />
+        </a>
+      ),
+      sortingFn: "alphanumeric",
+      sortDescFirst: true,
+      sortUndefined: "last",
+      filterFn: createPriceRangeFilter,
+      maxSize: 100,
+    },
 
     // ─── Quality: Worth ───
     {
@@ -428,7 +417,7 @@ export const columns = (
         <ColumnHeader
           column={column}
           title="Worth"
-          tooltip="Normalized frontier value: capability above 40 AAIndex, cubed, divided by total AAIndex cost × sequential AAIndex time in days. Best model is 100. Higher is better."
+          tooltip="Worth, wage and time use v5.0.2. A dash means no comparable result. Normalized frontier value: capability above 40 AAIndex, cubed, divided by total AAIndex cost × sequential AAIndex time in days. Best model is 100. Higher is better."
           filter={{ type: "range", enabled: true, showMax: false }}
           sort={{ enabled: true }}
         />
@@ -438,7 +427,7 @@ export const columns = (
         const score = worth !== null && maxAAIndexWorth > 0 ? (worth / maxAAIndexWorth) * 100 : null;
         const seconds = getAAIndexSequentialTimeSeconds(row.original);
         const title = score !== null && seconds !== null && row.original.AAIndex !== null && row.original.AAIndex !== undefined && row.original.costAAIndex !== undefined
-          ? `Worth: ${formatWorthScore(score)} (${row.original.AAIndex} AAIndex, $${Math.round(row.original.costAAIndex)}, ${formatAAIndexSequentialTime(seconds)})`
+          ? `Worth: ${formatWorthScore(score)} (${row.original.AAIndex} AAIndex v5.0.2, $${Math.round(row.original.costAAIndex)}, ${formatAAIndexSequentialTime(seconds)})`
           : undefined;
 
         return (

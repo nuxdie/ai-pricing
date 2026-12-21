@@ -25,7 +25,6 @@ const DEFAULT_COLUMN_ORDER = [
     "model",
     "parametersB",
     "AAIndex51",
-    "AAIndex",
     "worthAAIndex",
     "hourlyCostAAIndex",
     "aaIndexTime",
@@ -38,7 +37,7 @@ const DEFAULT_COLUMN_ORDER = [
 const GROUP_START_COLUMN_IDS = new Set(["AAIndex51", "hourlyCostAAIndex", "hasVision"]);
 const COLUMN_GROUPS = [
     { label: "Model", columnIds: ["model", "parametersB"] },
-    { label: "Quality", columnIds: ["AAIndex51", "AAIndex", "worthAAIndex"] },
+    { label: "Quality", columnIds: ["AAIndex51", "worthAAIndex"] },
     { label: "Cost", columnIds: ["hourlyCostAAIndex", "aaIndexTime", ...COST_INPUT_COLUMN_IDS] },
     { label: "Benchmarks", columnIds: [...BENCHMARK_COLUMN_IDS] },
     { label: "Caps", columnIds: ["hasVision"] },
